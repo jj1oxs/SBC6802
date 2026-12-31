@@ -7,20 +7,49 @@ Altair 680 BASIC (MITS, 1976) を動かすためのボードです。
 パッチしたもの、BASIC は紙テープ版 680BASIC.S に
 SBC6802 用 I/O パッチを当てたものです。
 
-メモリマップ:
+## メモリマップ
 
-- RAM: $0000-$FBFF, $FD00-$FDFF
-- I/O: $FC00-$FCFF (ACIA $FC10/$FC11)
-- ROM: $FE00-$FFFF (モニタ $FF00-$FFFF)
+| アドレス | 内容 |
+|---|---|
+| $0000-$00FF | RAM (MC6802 内蔵RAM $0000-$007F を含む) |
+| $0100-$FBFF | RAM |
+| $FC00-$FCFF | I/O ページ (電脳伝説 鈴木さんの 8080SBC バス互換) |
+| $FC10-$FC1F | オンボード ACIA (コントロール/ステータス $FC10、データ $FC11) |
+| $FCF0-$FCFF | SDIF (予定) |
+| $FD00-$FDFF | RAM |
+| $FE00-$FEFF | ROM |
+| $FF00-$FFFF | ROM (PROM_MON モニタ) |
+
+アドレスデコードは GAL (ATF16V8D) が行います。
+ROM $FE00-$FFFF、I/O $FC00-$FCFF、それ以外は RAM です。
+I/O ページ $FC00-$FCFF は、電脳伝説 鈴木さんの
+8080SBC バス互換です。$FC10-$FC1F はオンボードの
+ACIA に使われています。
 
 ## ディレクトリ構成
 
 - `prom_mon/` — モニタ。パッチとビルドスクリプト
 - `680basic/` — BASIC。I/Oパッチとマージスクリプト
+- `MC6802-CLKRST/` — PIC16F18313 クロック/リセット生成のソース一式
+- `PIC16F18313.hex` — PIC16F18313 用書き込み済み hex
+- `SBC6802-GAL/` — GAL ソースと JEDEC
 
 BASIC 本体 (680BASIC.S) とモニタ原典 (prom_mon.txt) は
 MITS の著作物なので、このリポジトリには含まれていません。
 スクリプトがダウンロードします。
+
+## PIC16F18313 の書き込み
+
+クロックとリセットは PIC16F18313 が生成します。
+`PIC16F18313.hex` を PICkit 等で書き込んでください。
+ソース一式は `MC6802-CLKRST/` にあります
+(MPLAB X プロジェクト、main.c)。
+
+## GAL の書き込み
+
+アドレスデコードは ATF16V8D (GAL16V8) です。
+`SBC6802-GAL/MC6802_dec.jed` を GAL ライタで書き込んでください。
+ソースは `SBC6802-GAL/MC6802_dec.pld` です。
 
 ## モニタのビルド
 
@@ -33,11 +62,13 @@ cd prom_mon
 prom_mon.txt のダウンロード、prom_mon.patch の適用
 (ACIA $FC10/$FC11、NOTERM判定の無効化)、libasm での
 アセンブル、Intel HEX 変換までを行います。
+生成した prom_mon.hex を ROM モニタとして ROM に焼いてください
+(27C256 の場合は prom_mon_27c256.hex を $7F00 に焼いてください)。
 
-必要なツール: curl または wget、patch、libasm (asm)、
-srec_cat または objcopy (27c256 オフセット版は srec_cat 必須)。
+必要なツールは、curl または wget、patch、libasm (asm)、
+srec_cat または objcopy です (27c256 オフセット版は srec_cat が必須です)。
 
-原典:
+原典は以下です。
 - https://www.swtpc.com/mholley/altair/altair_basic.html
 - https://www.swtpc.com/files/mholley/altair/prom_mon.txt
 
@@ -56,18 +87,21 @@ basic_patch.s19 は basic_patch.asm を libasm で
 BS ($08) を BASIC の取り消し文字 `_` に変換し、
 小文字を大文字化し、出力の MSB を落とします。
 
-原典:
+原典は以下です。
 - https://mirror.xordust.com/www.retrotechnology.com/restore/altair680.html
 - http://www.retrotechnology.com/restore/680BASIC.S
 
 ## 使い方
 
-1. prom_mon.hex を ROM に焼く (27C256 の場合は
-   prom_mon_27c256.hex を $7F00 に焼く)。
-2. 電源を入れるとモニタのプロンプト `.` が出る。
-3. `L` コマンドで basic_merged.s19 を送信する
-   (行間ディレイ 20ms 程度)。
-4. `J 0000` で BASIC が起動する。
+1. prom_mon.hex を ROM に焼いてください (27C256 の場合は
+   prom_mon_27c256.hex を $7F00 に焼いてください)。
+2. シリアル端末を 9600bps、8N1 で接続してください。
+   秋月電子の AE-CH340E (USBシリアル変換モジュール) を
+   基板に直接半田付けできます。
+3. 電源を入れると、モニタのコマンドプロンプト `.` が出ます。
+4. `L` コマンドで basic_merged.s19 を送信してください
+   (行間ディレイは 20ms 程度です)。
+5. `J 0000` で BASIC が起動します。
 
 ```
 MEMORY SIZE? 16384
@@ -77,5 +111,5 @@ WANT SIN-COS-TAN-ATN? Y
 
 ## ライセンス
 
-GPL-3.0-or-later。ただし BASIC 本体とモニタ原典は
+ライセンスは GPL-3.0-or-later です。ただし BASIC 本体とモニタ原典は
 MITS の著作物であり、このライセンスの対象外です。
