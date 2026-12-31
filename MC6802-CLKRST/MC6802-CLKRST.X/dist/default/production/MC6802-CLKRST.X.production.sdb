@@ -1,0 +1,150 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PIC14E ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F18313 ]
+[d frameptr 6 ]
+"10 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v2.45\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"44 C:\Users\a-oka\MPLABXProjects\MC6802-CLKRST\MC6802-CLKRST.X\main.c
+[v _OSC_Init OSC_Init `(v  1 s 1 OSC_Init ]
+"50
+[v _GPIO_Init GPIO_Init `(v  1 s 1 GPIO_Init ]
+"60
+[v _NCO_Init NCO_Init `(v  1 s 1 NCO_Init ]
+"87
+[v _PWM_Init PWM_Init `(v  1 s 1 PWM_Init ]
+"103
+[v _main main `(v  1 e 1 0 ]
+"1377 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC16F1xxxx_DFP/1.19.363/xc8\pic\include\proc\pic16f18313.h
+[v _PR2 PR2 `VEuc  1 e 1 @30 ]
+"1397
+[v _T2CON T2CON `VEuc  1 e 1 @31 ]
+[s S76 . 1 `uc 1 TRISA0 1 0 :1:0 
+`uc 1 TRISA1 1 0 :1:1 
+`uc 1 TRISA2 1 0 :1:2 
+`uc 1 . 1 0 :1:3 
+`uc 1 TRISA4 1 0 :1:4 
+`uc 1 TRISA5 1 0 :1:5 
+]
+"1483
+[u S83 . 1 `S76 1 . 1 0 ]
+[v _TRISAbits TRISAbits `VES83  1 e 1 @140 ]
+[s S59 . 1 `uc 1 LATA0 1 0 :1:0 
+`uc 1 LATA1 1 0 :1:1 
+`uc 1 LATA2 1 0 :1:2 
+`uc 1 . 1 0 :1:3 
+`uc 1 LATA4 1 0 :1:4 
+`uc 1 LATA5 1 0 :1:5 
+]
+"2038
+[u S66 . 1 `S59 1 . 1 0 ]
+[v _LATAbits LATAbits `VES66  1 e 1 @268 ]
+[s S42 . 1 `uc 1 ANSA0 1 0 :1:0 
+`uc 1 ANSA1 1 0 :1:1 
+`uc 1 ANSA2 1 0 :1:2 
+`uc 1 . 1 0 :1:3 
+`uc 1 ANSA4 1 0 :1:4 
+`uc 1 ANSA5 1 0 :1:5 
+]
+"2442
+[u S49 . 1 `S42 1 . 1 0 ]
+[v _ANSELAbits ANSELAbits `VES49  1 e 1 @396 ]
+"4838
+[v _CCPR1L CCPR1L `VEuc  1 e 1 @657 ]
+"4858
+[v _CCPR1H CCPR1H `VEuc  1 e 1 @658 ]
+"4878
+[v _CCP1CON CCP1CON `VEuc  1 e 1 @659 ]
+"5658
+[v _NCO1ACCL NCO1ACCL `VEuc  1 e 1 @1176 ]
+"5678
+[v _NCO1ACCH NCO1ACCH `VEuc  1 e 1 @1177 ]
+"5698
+[v _NCO1ACCU NCO1ACCU `VEuc  1 e 1 @1178 ]
+"5727
+[v _NCO1INCL NCO1INCL `VEuc  1 e 1 @1179 ]
+"5747
+[v _NCO1INCH NCO1INCH `VEuc  1 e 1 @1180 ]
+"5767
+[v _NCO1INCU NCO1INCU `VEuc  1 e 1 @1181 ]
+[s S111 . 1 `uc 1 N1PFM 1 0 :1:0 
+`uc 1 . 1 0 :3:1 
+`uc 1 N1POL 1 0 :1:4 
+`uc 1 N1OUT 1 0 :1:5 
+`uc 1 . 1 0 :1:6 
+`uc 1 N1EN 1 0 :1:7 
+]
+"5802
+[u S118 . 1 `S111 1 . 1 0 ]
+[v _NCO1CONbits NCO1CONbits `VES118  1 e 1 @1182 ]
+[s S128 . 1 `uc 1 N1CKS 1 0 :2:0 
+`uc 1 . 1 0 :3:2 
+`uc 1 N1PWS 1 0 :3:5 
+]
+"5839
+[u S132 . 1 `S128 1 . 1 0 ]
+[v _NCO1CLKbits NCO1CLKbits `VES132  1 e 1 @1183 ]
+[s S93 . 1 `uc 1 TMR0MD 1 0 :1:0 
+`uc 1 TMR1MD 1 0 :1:1 
+`uc 1 TMR2MD 1 0 :1:2 
+`uc 1 . 1 0 :4:3 
+`uc 1 NCOMD 1 0 :1:7 
+]
+"8845
+[u S99 . 1 `S93 1 . 1 0 ]
+[v _PMD1bits PMD1bits `VES99  1 e 1 @2322 ]
+[s S23 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 ADOEN 1 0 :1:2 
+`uc 1 SOSCEN 1 0 :1:3 
+`uc 1 LFOEN 1 0 :1:4 
+`uc 1 . 1 0 :1:5 
+`uc 1 HFOEN 1 0 :1:6 
+`uc 1 EXTOEN 1 0 :1:7 
+]
+"9327
+[u S31 . 1 `S23 1 . 1 0 ]
+[v _OSCENbits OSCENbits `VES31  1 e 1 @2333 ]
+"9415
+[v _OSCFRQ OSCFRQ `VEuc  1 e 1 @2335 ]
+"9461
+[v _PPSLOCK PPSLOCK `VEuc  1 e 1 @3599 ]
+[s S154 . 1 `uc 1 PPSLOCKED 1 0 :1:0 
+]
+"9471
+[u S156 . 1 `S154 1 . 1 0 ]
+[v _PPSLOCKbits PPSLOCKbits `VES156  1 e 1 @3599 ]
+"10573
+[v _RA2PPS RA2PPS `VEuc  1 e 1 @3730 ]
+"10677
+[v _RA5PPS RA5PPS `VEuc  1 e 1 @3733 ]
+"103 C:\Users\a-oka\MPLABXProjects\MC6802-CLKRST\MC6802-CLKRST.X\main.c
+[v _main main `(v  1 e 1 0 ]
+{
+"138
+} 0
+"87
+[v _PWM_Init PWM_Init `(v  1 s 1 PWM_Init ]
+{
+"101
+} 0
+"44
+[v _OSC_Init OSC_Init `(v  1 s 1 OSC_Init ]
+{
+"48
+} 0
+"60
+[v _NCO_Init NCO_Init `(v  1 s 1 NCO_Init ]
+{
+"85
+} 0
+"50
+[v _GPIO_Init GPIO_Init `(v  1 s 1 GPIO_Init ]
+{
+"58
+} 0

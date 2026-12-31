@@ -1,0 +1,1241 @@
+
+
+Microchip MPLAB XC8 Assembler V2.45 build 20230818022343 
+                                                                                               Thu Dec 31 18:17:33 2026
+
+Microchip MPLAB XC8 C Compiler v2.45 (Free license) build 20230818022343 Og1 
+     1                           	processor	16F18313
+     2                           	pagewidth 120
+     3                           	opt	flic
+     4                           	psect	cinit,global,class=CODE,merge=1,delta=2
+     5                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     6                           	psect	maintext,global,class=CODE,merge=1,split=1,delta=2
+     7                           	psect	text1,local,class=CODE,merge=1,delta=2
+     8                           	psect	text2,local,class=CODE,merge=1,delta=2
+     9                           	psect	text3,local,class=CODE,merge=1,delta=2
+    10                           	psect	text4,local,class=CODE,merge=1,delta=2
+    11                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=2,noexec
+    12                           	dabs	1,0x7E,2
+    13     0000                     
+    14                           ; Generated 21/06/2023 GMT
+    15                           ; 
+    16                           ; Copyright © 2023, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    17                           ; All rights reserved.
+    18                           ; 
+    19                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    20                           ; 
+    21                           ; Redistribution and use in source and binary forms, with or without modification, are
+    22                           ; permitted provided that the following conditions are met:
+    23                           ; 
+    24                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    25                           ;        conditions and the following disclaimer.
+    26                           ; 
+    27                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    28                           ;        of conditions and the following disclaimer in the documentation and/or other
+    29                           ;        materials provided with the distribution. Publication is not required when
+    30                           ;        this file is used in an embedded application.
+    31                           ; 
+    32                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    33                           ;        software without specific prior written permission.
+    34                           ; 
+    35                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    36                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    37                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    38                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    39                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    40                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    41                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    42                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    43                           ; 
+    44                           ; 
+    45                           ; Code-generator required, PIC16F18313 Definitions
+    46                           ; 
+    47                           ; SFR Addresses
+    48     0000                     	;# 
+    49     0001                     	;# 
+    50     0002                     	;# 
+    51     0003                     	;# 
+    52     0004                     	;# 
+    53     0005                     	;# 
+    54     0006                     	;# 
+    55     0007                     	;# 
+    56     0008                     	;# 
+    57     0009                     	;# 
+    58     000A                     	;# 
+    59     000B                     	;# 
+    60     000C                     	;# 
+    61     0010                     	;# 
+    62     0011                     	;# 
+    63     0012                     	;# 
+    64     0013                     	;# 
+    65     0014                     	;# 
+    66     0015                     	;# 
+    67     0015                     	;# 
+    68     0016                     	;# 
+    69     0016                     	;# 
+    70     0017                     	;# 
+    71     0018                     	;# 
+    72     0019                     	;# 
+    73     0019                     	;# 
+    74     001A                     	;# 
+    75     001B                     	;# 
+    76     001C                     	;# 
+    77     001D                     	;# 
+    78     001E                     	;# 
+    79     001F                     	;# 
+    80     008C                     	;# 
+    81     0090                     	;# 
+    82     0091                     	;# 
+    83     0092                     	;# 
+    84     0093                     	;# 
+    85     0094                     	;# 
+    86     0097                     	;# 
+    87     009B                     	;# 
+    88     009B                     	;# 
+    89     009C                     	;# 
+    90     009D                     	;# 
+    91     009E                     	;# 
+    92     009F                     	;# 
+    93     010C                     	;# 
+    94     0111                     	;# 
+    95     0112                     	;# 
+    96     0115                     	;# 
+    97     0116                     	;# 
+    98     0117                     	;# 
+    99     0118                     	;# 
+   100     0119                     	;# 
+   101     018C                     	;# 
+   102     0197                     	;# 
+   103     0199                     	;# 
+   104     0199                     	;# 
+   105     0199                     	;# 
+   106     019A                     	;# 
+   107     019A                     	;# 
+   108     019A                     	;# 
+   109     019B                     	;# 
+   110     019B                     	;# 
+   111     019B                     	;# 
+   112     019B                     	;# 
+   113     019B                     	;# 
+   114     019C                     	;# 
+   115     019C                     	;# 
+   116     019C                     	;# 
+   117     019D                     	;# 
+   118     019D                     	;# 
+   119     019D                     	;# 
+   120     019E                     	;# 
+   121     019E                     	;# 
+   122     019E                     	;# 
+   123     019F                     	;# 
+   124     019F                     	;# 
+   125     019F                     	;# 
+   126     019F                     	;# 
+   127     019F                     	;# 
+   128     020C                     	;# 
+   129     0211                     	;# 
+   130     0211                     	;# 
+   131     0212                     	;# 
+   132     0212                     	;# 
+   133     0213                     	;# 
+   134     0213                     	;# 
+   135     0214                     	;# 
+   136     0214                     	;# 
+   137     0215                     	;# 
+   138     0215                     	;# 
+   139     0215                     	;# 
+   140     0215                     	;# 
+   141     0216                     	;# 
+   142     0216                     	;# 
+   143     0217                     	;# 
+   144     0217                     	;# 
+   145     028C                     	;# 
+   146     0291                     	;# 
+   147     0291                     	;# 
+   148     0292                     	;# 
+   149     0293                     	;# 
+   150     0294                     	;# 
+   151     0295                     	;# 
+   152     0295                     	;# 
+   153     0296                     	;# 
+   154     0297                     	;# 
+   155     0298                     	;# 
+   156     030C                     	;# 
+   157     038C                     	;# 
+   158     0391                     	;# 
+   159     0392                     	;# 
+   160     0393                     	;# 
+   161     039A                     	;# 
+   162     039C                     	;# 
+   163     039D                     	;# 
+   164     039E                     	;# 
+   165     039F                     	;# 
+   166     0498                     	;# 
+   167     0498                     	;# 
+   168     0499                     	;# 
+   169     049A                     	;# 
+   170     049B                     	;# 
+   171     049B                     	;# 
+   172     049C                     	;# 
+   173     049D                     	;# 
+   174     049E                     	;# 
+   175     049F                     	;# 
+   176     0617                     	;# 
+   177     0618                     	;# 
+   178     0619                     	;# 
+   179     0619                     	;# 
+   180     061A                     	;# 
+   181     061B                     	;# 
+   182     061C                     	;# 
+   183     061C                     	;# 
+   184     0691                     	;# 
+   185     0692                     	;# 
+   186     0693                     	;# 
+   187     0694                     	;# 
+   188     0695                     	;# 
+   189     0696                     	;# 
+   190     0697                     	;# 
+   191     0698                     	;# 
+   192     0699                     	;# 
+   193     0891                     	;# 
+   194     0891                     	;# 
+   195     0891                     	;# 
+   196     0891                     	;# 
+   197     0891                     	;# 
+   198     0891                     	;# 
+   199     0892                     	;# 
+   200     0892                     	;# 
+   201     0892                     	;# 
+   202     0893                     	;# 
+   203     0893                     	;# 
+   204     0893                     	;# 
+   205     0893                     	;# 
+   206     0893                     	;# 
+   207     0893                     	;# 
+   208     0894                     	;# 
+   209     0894                     	;# 
+   210     0894                     	;# 
+   211     0895                     	;# 
+   212     0895                     	;# 
+   213     0895                     	;# 
+   214     0896                     	;# 
+   215     0896                     	;# 
+   216     0896                     	;# 
+   217     089B                     	;# 
+   218     0911                     	;# 
+   219     0912                     	;# 
+   220     0913                     	;# 
+   221     0914                     	;# 
+   222     0915                     	;# 
+   223     0916                     	;# 
+   224     0918                     	;# 
+   225     0919                     	;# 
+   226     091A                     	;# 
+   227     091B                     	;# 
+   228     091C                     	;# 
+   229     091D                     	;# 
+   230     091E                     	;# 
+   231     091F                     	;# 
+   232     0E0F                     	;# 
+   233     0E10                     	;# 
+   234     0E11                     	;# 
+   235     0E12                     	;# 
+   236     0E13                     	;# 
+   237     0E14                     	;# 
+   238     0E15                     	;# 
+   239     0E18                     	;# 
+   240     0E1A                     	;# 
+   241     0E1B                     	;# 
+   242     0E1C                     	;# 
+   243     0E20                     	;# 
+   244     0E21                     	;# 
+   245     0E22                     	;# 
+   246     0E24                     	;# 
+   247     0E25                     	;# 
+   248     0E28                     	;# 
+   249     0E29                     	;# 
+   250     0E2A                     	;# 
+   251     0E2B                     	;# 
+   252     0E90                     	;# 
+   253     0E91                     	;# 
+   254     0E92                     	;# 
+   255     0E94                     	;# 
+   256     0E95                     	;# 
+   257     0F0F                     	;# 
+   258     0F10                     	;# 
+   259     0F11                     	;# 
+   260     0F12                     	;# 
+   261     0F13                     	;# 
+   262     0F14                     	;# 
+   263     0F15                     	;# 
+   264     0F16                     	;# 
+   265     0F17                     	;# 
+   266     0F18                     	;# 
+   267     0F19                     	;# 
+   268     0F1A                     	;# 
+   269     0F1B                     	;# 
+   270     0F1C                     	;# 
+   271     0F1D                     	;# 
+   272     0F1E                     	;# 
+   273     0F1F                     	;# 
+   274     0F20                     	;# 
+   275     0F21                     	;# 
+   276     0F22                     	;# 
+   277     0F23                     	;# 
+   278     0FE4                     	;# 
+   279     0FE5                     	;# 
+   280     0FE6                     	;# 
+   281     0FE7                     	;# 
+   282     0FE8                     	;# 
+   283     0FE9                     	;# 
+   284     0FEA                     	;# 
+   285     0FEB                     	;# 
+   286     0FED                     	;# 
+   287     0FEE                     	;# 
+   288     0FEF                     	;# 
+   289     0000                     	;# 
+   290     0001                     	;# 
+   291     0002                     	;# 
+   292     0003                     	;# 
+   293     0004                     	;# 
+   294     0005                     	;# 
+   295     0006                     	;# 
+   296     0007                     	;# 
+   297     0008                     	;# 
+   298     0009                     	;# 
+   299     000A                     	;# 
+   300     000B                     	;# 
+   301     000C                     	;# 
+   302     0010                     	;# 
+   303     0011                     	;# 
+   304     0012                     	;# 
+   305     0013                     	;# 
+   306     0014                     	;# 
+   307     0015                     	;# 
+   308     0015                     	;# 
+   309     0016                     	;# 
+   310     0016                     	;# 
+   311     0017                     	;# 
+   312     0018                     	;# 
+   313     0019                     	;# 
+   314     0019                     	;# 
+   315     001A                     	;# 
+   316     001B                     	;# 
+   317     001C                     	;# 
+   318     001D                     	;# 
+   319     001E                     	;# 
+   320     001F                     	;# 
+   321     008C                     	;# 
+   322     0090                     	;# 
+   323     0091                     	;# 
+   324     0092                     	;# 
+   325     0093                     	;# 
+   326     0094                     	;# 
+   327     0097                     	;# 
+   328     009B                     	;# 
+   329     009B                     	;# 
+   330     009C                     	;# 
+   331     009D                     	;# 
+   332     009E                     	;# 
+   333     009F                     	;# 
+   334     010C                     	;# 
+   335     0111                     	;# 
+   336     0112                     	;# 
+   337     0115                     	;# 
+   338     0116                     	;# 
+   339     0117                     	;# 
+   340     0118                     	;# 
+   341     0119                     	;# 
+   342     018C                     	;# 
+   343     0197                     	;# 
+   344     0199                     	;# 
+   345     0199                     	;# 
+   346     0199                     	;# 
+   347     019A                     	;# 
+   348     019A                     	;# 
+   349     019A                     	;# 
+   350     019B                     	;# 
+   351     019B                     	;# 
+   352     019B                     	;# 
+   353     019B                     	;# 
+   354     019B                     	;# 
+   355     019C                     	;# 
+   356     019C                     	;# 
+   357     019C                     	;# 
+   358     019D                     	;# 
+   359     019D                     	;# 
+   360     019D                     	;# 
+   361     019E                     	;# 
+   362     019E                     	;# 
+   363     019E                     	;# 
+   364     019F                     	;# 
+   365     019F                     	;# 
+   366     019F                     	;# 
+   367     019F                     	;# 
+   368     019F                     	;# 
+   369     020C                     	;# 
+   370     0211                     	;# 
+   371     0211                     	;# 
+   372     0212                     	;# 
+   373     0212                     	;# 
+   374     0213                     	;# 
+   375     0213                     	;# 
+   376     0214                     	;# 
+   377     0214                     	;# 
+   378     0215                     	;# 
+   379     0215                     	;# 
+   380     0215                     	;# 
+   381     0215                     	;# 
+   382     0216                     	;# 
+   383     0216                     	;# 
+   384     0217                     	;# 
+   385     0217                     	;# 
+   386     028C                     	;# 
+   387     0291                     	;# 
+   388     0291                     	;# 
+   389     0292                     	;# 
+   390     0293                     	;# 
+   391     0294                     	;# 
+   392     0295                     	;# 
+   393     0295                     	;# 
+   394     0296                     	;# 
+   395     0297                     	;# 
+   396     0298                     	;# 
+   397     030C                     	;# 
+   398     038C                     	;# 
+   399     0391                     	;# 
+   400     0392                     	;# 
+   401     0393                     	;# 
+   402     039A                     	;# 
+   403     039C                     	;# 
+   404     039D                     	;# 
+   405     039E                     	;# 
+   406     039F                     	;# 
+   407     0498                     	;# 
+   408     0498                     	;# 
+   409     0499                     	;# 
+   410     049A                     	;# 
+   411     049B                     	;# 
+   412     049B                     	;# 
+   413     049C                     	;# 
+   414     049D                     	;# 
+   415     049E                     	;# 
+   416     049F                     	;# 
+   417     0617                     	;# 
+   418     0618                     	;# 
+   419     0619                     	;# 
+   420     0619                     	;# 
+   421     061A                     	;# 
+   422     061B                     	;# 
+   423     061C                     	;# 
+   424     061C                     	;# 
+   425     0691                     	;# 
+   426     0692                     	;# 
+   427     0693                     	;# 
+   428     0694                     	;# 
+   429     0695                     	;# 
+   430     0696                     	;# 
+   431     0697                     	;# 
+   432     0698                     	;# 
+   433     0699                     	;# 
+   434     0891                     	;# 
+   435     0891                     	;# 
+   436     0891                     	;# 
+   437     0891                     	;# 
+   438     0891                     	;# 
+   439     0891                     	;# 
+   440     0892                     	;# 
+   441     0892                     	;# 
+   442     0892                     	;# 
+   443     0893                     	;# 
+   444     0893                     	;# 
+   445     0893                     	;# 
+   446     0893                     	;# 
+   447     0893                     	;# 
+   448     0893                     	;# 
+   449     0894                     	;# 
+   450     0894                     	;# 
+   451     0894                     	;# 
+   452     0895                     	;# 
+   453     0895                     	;# 
+   454     0895                     	;# 
+   455     0896                     	;# 
+   456     0896                     	;# 
+   457     0896                     	;# 
+   458     089B                     	;# 
+   459     0911                     	;# 
+   460     0912                     	;# 
+   461     0913                     	;# 
+   462     0914                     	;# 
+   463     0915                     	;# 
+   464     0916                     	;# 
+   465     0918                     	;# 
+   466     0919                     	;# 
+   467     091A                     	;# 
+   468     091B                     	;# 
+   469     091C                     	;# 
+   470     091D                     	;# 
+   471     091E                     	;# 
+   472     091F                     	;# 
+   473     0E0F                     	;# 
+   474     0E10                     	;# 
+   475     0E11                     	;# 
+   476     0E12                     	;# 
+   477     0E13                     	;# 
+   478     0E14                     	;# 
+   479     0E15                     	;# 
+   480     0E18                     	;# 
+   481     0E1A                     	;# 
+   482     0E1B                     	;# 
+   483     0E1C                     	;# 
+   484     0E20                     	;# 
+   485     0E21                     	;# 
+   486     0E22                     	;# 
+   487     0E24                     	;# 
+   488     0E25                     	;# 
+   489     0E28                     	;# 
+   490     0E29                     	;# 
+   491     0E2A                     	;# 
+   492     0E2B                     	;# 
+   493     0E90                     	;# 
+   494     0E91                     	;# 
+   495     0E92                     	;# 
+   496     0E94                     	;# 
+   497     0E95                     	;# 
+   498     0F0F                     	;# 
+   499     0F10                     	;# 
+   500     0F11                     	;# 
+   501     0F12                     	;# 
+   502     0F13                     	;# 
+   503     0F14                     	;# 
+   504     0F15                     	;# 
+   505     0F16                     	;# 
+   506     0F17                     	;# 
+   507     0F18                     	;# 
+   508     0F19                     	;# 
+   509     0F1A                     	;# 
+   510     0F1B                     	;# 
+   511     0F1C                     	;# 
+   512     0F1D                     	;# 
+   513     0F1E                     	;# 
+   514     0F1F                     	;# 
+   515     0F20                     	;# 
+   516     0F21                     	;# 
+   517     0F22                     	;# 
+   518     0F23                     	;# 
+   519     0FE4                     	;# 
+   520     0FE5                     	;# 
+   521     0FE6                     	;# 
+   522     0FE7                     	;# 
+   523     0FE8                     	;# 
+   524     0FE9                     	;# 
+   525     0FEA                     	;# 
+   526     0FEB                     	;# 
+   527     0FED                     	;# 
+   528     0FEE                     	;# 
+   529     0FEF                     	;# 
+   530     001F                     _T2CON	set	31
+   531     001E                     _PR2	set	30
+   532     008C                     _TRISAbits	set	140
+   533     010C                     _LATAbits	set	268
+   534     018C                     _ANSELAbits	set	396
+   535     0293                     _CCP1CON	set	659
+   536     0291                     _CCPR1L	set	657
+   537     0292                     _CCPR1H	set	658
+   538     049A                     _NCO1ACCU	set	1178
+   539     0499                     _NCO1ACCH	set	1177
+   540     0498                     _NCO1ACCL	set	1176
+   541     049F                     _NCO1CLKbits	set	1183
+   542     049E                     _NCO1CONbits	set	1182
+   543     049D                     _NCO1INCU	set	1181
+   544     049C                     _NCO1INCH	set	1180
+   545     049B                     _NCO1INCL	set	1179
+   546     0912                     _PMD1bits	set	2322
+   547     091D                     _OSCENbits	set	2333
+   548     091F                     _OSCFRQ	set	2335
+   549     0E0F                     _PPSLOCKbits	set	3599
+   550     0E0F                     _PPSLOCK	set	3599
+   551     0E92                     _RA2PPS	set	3730
+   552     0E95                     _RA5PPS	set	3733
+   553                           
+   554                           	psect	cinit
+   555     07FE                     start_initialization:	
+   556                           ; #config settings
+   557                           
+   558     07FE                     __initialization:
+   559     07FE                     end_of_initialization:	
+   560                           ;End of C runtime variable initialization code
+   561                           
+   562     07FE                     __end_of__initialization:
+   563     07FE  0020               	movlb	0
+   564     07FF  2FC4               	ljmp	_main	;jump to C main() function
+   565                           
+   566                           	psect	cstackCOMMON
+   567     0070                     __pcstackCOMMON:
+   568     0070                     ?_OSC_Init:
+   569     0070                     ??_OSC_Init:	
+   570                           ; 1 bytes @ 0x0
+   571                           
+   572     0070                     ?_GPIO_Init:	
+   573                           ; 1 bytes @ 0x0
+   574                           
+   575     0070                     ??_GPIO_Init:	
+   576                           ; 1 bytes @ 0x0
+   577                           
+   578     0070                     ?_NCO_Init:	
+   579                           ; 1 bytes @ 0x0
+   580                           
+   581     0070                     ??_NCO_Init:	
+   582                           ; 1 bytes @ 0x0
+   583                           
+   584     0070                     ?_PWM_Init:	
+   585                           ; 1 bytes @ 0x0
+   586                           
+   587     0070                     ??_PWM_Init:	
+   588                           ; 1 bytes @ 0x0
+   589                           
+   590     0070                     ?_main:	
+   591                           ; 1 bytes @ 0x0
+   592                           
+   593     0070                     ??_main:	
+   594                           ; 1 bytes @ 0x0
+   595                           
+   596                           
+   597                           ; 1 bytes @ 0x0
+   598     0070                     	ds	1
+   599                           
+   600                           	psect	maintext
+   601     07C4                     __pmaintext:	
+   602 ;;
+   603 ;;Main: autosize = 0, tempsize = 1, incstack = 0, save=0
+   604 ;;
+   605 ;; *************** function _main *****************
+   606 ;; Defined at:
+   607 ;;		line 103 in file "main.c"
+   608 ;; Parameters:    Size  Location     Type
+   609 ;;		None
+   610 ;; Auto vars:     Size  Location     Type
+   611 ;;		None
+   612 ;; Return value:  Size  Location     Type
+   613 ;;                  1    wreg      void 
+   614 ;; Registers used:
+   615 ;;		wreg, status,2, status,0, pclath, cstack
+   616 ;; Tracked objects:
+   617 ;;		On entry : B1F/0
+   618 ;;		On exit  : 0/0
+   619 ;;		Unchanged: 0/0
+   620 ;; Data sizes:     COMMON   BANK0   BANK1   BANK2
+   621 ;;      Params:         0       0       0       0
+   622 ;;      Locals:         0       0       0       0
+   623 ;;      Temps:          1       0       0       0
+   624 ;;      Totals:         1       0       0       0
+   625 ;;Total ram usage:        1 bytes
+   626 ;; Hardware stack levels required when called: 1
+   627 ;; This function calls:
+   628 ;;		_GPIO_Init
+   629 ;;		_NCO_Init
+   630 ;;		_OSC_Init
+   631 ;;		_PWM_Init
+   632 ;; This function is called by:
+   633 ;;		Startup code after reset
+   634 ;; This function uses a non-reentrant model
+   635 ;;
+   636                           
+   637     07C4                     _main:	
+   638                           ;psect for function _main
+   639                           
+   640     07C4                     l714:	
+   641                           ;incstack = 0
+   642                           ; Regs used in _main: [wreg+status,2+status,0+pclath+cstack]
+   643                           
+   644     07C4  3187  278E  3187   	fcall	_OSC_Init
+   645     07C7                     l716:
+   646     07C7  3187  2793  3187   	fcall	_GPIO_Init
+   647     07CA  3068               	movlw	104
+   648     07CB  00F0               	movwf	??_main
+   649     07CC  30E4               	movlw	228
+   650     07CD                     u17:
+   651     07CD  0B89               	decfsz	9,f
+   652     07CE  2FCD               	goto	u17
+   653     07CF  0BF0               	decfsz	??_main,f
+   654     07D0  2FCD               	goto	u17
+   655     07D1  3200               	nop2
+   656     07D2  3055               	movlw	85
+   657     07D3  003C               	movlb	28	; select bank28
+   658     07D4  008F               	movwf	15	;volsfr
+   659     07D5  30AA               	movlw	170
+   660     07D6  008F               	movwf	15	;volsfr
+   661     07D7                     l718:
+   662     07D7  100F               	bcf	15,0	;volsfr
+   663     07D8  301D               	movlw	29
+   664     07D9  003D               	movlb	29	; select bank29
+   665     07DA  0095               	movwf	21	;volatile
+   666     07DB  300C               	movlw	12
+   667     07DC  0092               	movwf	18	;volatile
+   668     07DD  3055               	movlw	85
+   669     07DE  003C               	movlb	28	; select bank28
+   670     07DF  008F               	movwf	15	;volsfr
+   671     07E0  30AA               	movlw	170
+   672     07E1  008F               	movwf	15	;volsfr
+   673     07E2                     l720:
+   674     07E2  140F               	bsf	15,0	;volsfr
+   675     07E3                     l722:
+   676     07E3  3187  279D  3187   	fcall	_PWM_Init
+   677     07E6                     l724:
+   678     07E6  3187  27AE  3187   	fcall	_NCO_Init
+   679     07E9  300B               	movlw	11
+   680     07EA  00F0               	movwf	??_main
+   681     07EB  3062               	movlw	98
+   682     07EC                     u27:
+   683     07EC  0B89               	decfsz	9,f
+   684     07ED  2FEC               	goto	u27
+   685     07EE  0BF0               	decfsz	??_main,f
+   686     07EF  2FEC               	goto	u27
+   687     07F0  3200               	nop2
+   688     07F1                     l726:
+   689     07F1  0022               	movlb	2	; select bank2
+   690     07F2  100C               	bcf	12,0	;volatile
+   691     07F3                     l728:
+   692     07F3  148C               	bsf	12,1	;volatile
+   693     07F4                     l65:
+   694     07F4  300B               	movlw	11
+   695     07F5  00F0               	movwf	??_main
+   696     07F6  3062               	movlw	98
+   697     07F7                     u37:
+   698     07F7  0B89               	decfsz	9,f
+   699     07F8  2FF7               	goto	u37
+   700     07F9  0BF0               	decfsz	??_main,f
+   701     07FA  2FF7               	goto	u37
+   702     07FB  3200               	nop2
+   703     07FC  2FF4               	goto	l65
+   704     07FD  2801               	ljmp	start
+   705     07FE                     __end_of_main:
+   706                           
+   707                           	psect	text1
+   708     079D                     __ptext1:	
+   709 ;; *************** function _PWM_Init *****************
+   710 ;; Defined at:
+   711 ;;		line 87 in file "main.c"
+   712 ;; Parameters:    Size  Location     Type
+   713 ;;		None
+   714 ;; Auto vars:     Size  Location     Type
+   715 ;;		None
+   716 ;; Return value:  Size  Location     Type
+   717 ;;                  1    wreg      void 
+   718 ;; Registers used:
+   719 ;;		wreg, status,2
+   720 ;; Tracked objects:
+   721 ;;		On entry : 0/0
+   722 ;;		On exit  : 0/0
+   723 ;;		Unchanged: 0/0
+   724 ;; Data sizes:     COMMON   BANK0   BANK1   BANK2
+   725 ;;      Params:         0       0       0       0
+   726 ;;      Locals:         0       0       0       0
+   727 ;;      Temps:          0       0       0       0
+   728 ;;      Totals:         0       0       0       0
+   729 ;;Total ram usage:        0 bytes
+   730 ;; Hardware stack levels used: 1
+   731 ;; This function calls:
+   732 ;;		Nothing
+   733 ;; This function is called by:
+   734 ;;		_main
+   735 ;; This function uses a non-reentrant model
+   736 ;;
+   737                           
+   738     079D                     _PWM_Init:	
+   739                           ;psect for function _PWM_Init
+   740                           
+   741     079D                     l702:	
+   742                           ;incstack = 0
+   743                           ; Regs used in _PWM_Init: [wreg+status,2]
+   744                           
+   745                           
+   746                           ;main.c: 89:     LATAbits.LATA0 = 0;
+   747     079D  0023               	movlb	3	; select bank3
+   748     079E  110C               	bcf	12,2	;volatile
+   749                           
+   750                           ;main.c: 90:     LATAbits.LATA1 = 1;
+   751     079F  0021               	movlb	1	; select bank1
+   752     07A0  110C               	bcf	12,2	;volatile
+   753     07A1                     l704:
+   754                           
+   755                           ;main.c: 93:     {
+   756     07A1  3001               	movlw	1
+   757     07A2  0020               	movlb	0	; select bank0
+   758     07A3  009E               	movwf	30	;volatile
+   759     07A4                     l706:
+   760                           
+   761                           ;main.c: 95:     }
+   762     07A4  0025               	movlb	5	; select bank5
+   763     07A5  0192               	clrf	18	;volatile
+   764     07A6                     l708:
+   765     07A6  3004               	movlw	4
+   766     07A7  0091               	movwf	17	;volatile
+   767     07A8                     l710:
+   768     07A8  308C               	movlw	140
+   769     07A9  0093               	movwf	19	;volatile
+   770     07AA                     l712:
+   771     07AA  3004               	movlw	4
+   772     07AB  0020               	movlb	0	; select bank0
+   773     07AC  009F               	movwf	31	;volatile
+   774     07AD                     l60:
+   775     07AD  0008               	return
+   776     07AE                     __end_of_PWM_Init:
+   777                           
+   778                           	psect	text2
+   779     078E                     __ptext2:	
+   780 ;; *************** function _OSC_Init *****************
+   781 ;; Defined at:
+   782 ;;		line 44 in file "main.c"
+   783 ;; Parameters:    Size  Location     Type
+   784 ;;		None
+   785 ;; Auto vars:     Size  Location     Type
+   786 ;;		None
+   787 ;; Return value:  Size  Location     Type
+   788 ;;                  1    wreg      void 
+   789 ;; Registers used:
+   790 ;;		wreg
+   791 ;; Tracked objects:
+   792 ;;		On entry : 0/0
+   793 ;;		On exit  : 0/0
+   794 ;;		Unchanged: 0/0
+   795 ;; Data sizes:     COMMON   BANK0   BANK1   BANK2
+   796 ;;      Params:         0       0       0       0
+   797 ;;      Locals:         0       0       0       0
+   798 ;;      Temps:          0       0       0       0
+   799 ;;      Totals:         0       0       0       0
+   800 ;;Total ram usage:        0 bytes
+   801 ;; Hardware stack levels used: 1
+   802 ;; This function calls:
+   803 ;;		Nothing
+   804 ;; This function is called by:
+   805 ;;		_main
+   806 ;; This function uses a non-reentrant model
+   807 ;;
+   808                           
+   809     078E                     _OSC_Init:	
+   810                           ;psect for function _OSC_Init
+   811                           
+   812     078E                     l678:	
+   813                           ;incstack = 0
+   814                           ; Regs used in _OSC_Init: [wreg]
+   815                           
+   816                           
+   817                           ;main.c: 46: {
+   818     078E  3006               	movlw	6
+   819     078F  0032               	movlb	18	; select bank18
+   820     0790  009F               	movwf	31	;volatile
+   821     0791                     l680:
+   822                           
+   823                           ;main.c: 47:     ANSELAbits.ANSA2 = 0;
+   824     0791  171D               	bsf	29,6	;volatile
+   825     0792                     l51:
+   826     0792  0008               	return
+   827     0793                     __end_of_OSC_Init:
+   828                           
+   829                           	psect	text3
+   830     07AE                     __ptext3:	
+   831 ;; *************** function _NCO_Init *****************
+   832 ;; Defined at:
+   833 ;;		line 60 in file "main.c"
+   834 ;; Parameters:    Size  Location     Type
+   835 ;;		None
+   836 ;; Auto vars:     Size  Location     Type
+   837 ;;		None
+   838 ;; Return value:  Size  Location     Type
+   839 ;;                  1    wreg      void 
+   840 ;; Registers used:
+   841 ;;		wreg, status,2, status,0
+   842 ;; Tracked objects:
+   843 ;;		On entry : 0/0
+   844 ;;		On exit  : 0/0
+   845 ;;		Unchanged: 0/0
+   846 ;; Data sizes:     COMMON   BANK0   BANK1   BANK2
+   847 ;;      Params:         0       0       0       0
+   848 ;;      Locals:         0       0       0       0
+   849 ;;      Temps:          0       0       0       0
+   850 ;;      Totals:         0       0       0       0
+   851 ;;Total ram usage:        0 bytes
+   852 ;; Hardware stack levels used: 1
+   853 ;; This function calls:
+   854 ;;		Nothing
+   855 ;; This function is called by:
+   856 ;;		_main
+   857 ;; This function uses a non-reentrant model
+   858 ;;
+   859                           
+   860     07AE                     _NCO_Init:	
+   861                           ;psect for function _NCO_Init
+   862                           
+   863     07AE                     l684:	
+   864                           ;incstack = 0
+   865                           ; Regs used in _NCO_Init: [wreg+status,2+status,0]
+   866                           
+   867                           
+   868                           ;main.c: 62: {
+   869     07AE  0032               	movlb	18	; select bank18
+   870     07AF  1392               	bcf	18,7	;volatile
+   871                           
+   872                           ;main.c: 65: 
+   873     07B0  0023               	movlb	3	; select bank3
+   874     07B1  128C               	bcf	12,5	;volatile
+   875                           
+   876                           ;main.c: 66:     _delay((unsigned long)((10)*(32000000UL/4000.0)));
+   877     07B2  0021               	movlb	1	; select bank1
+   878     07B3  128C               	bcf	12,5	;volatile
+   879     07B4                     l686:
+   880                           
+   881                           ;main.c: 70:     PPSLOCK = 0xAA;
+   882     07B4  3052               	movlw	82
+   883     07B5  0029               	movlb	9	; select bank9
+   884     07B6  009B               	movwf	27	;volatile
+   885                           
+   886                           ;main.c: 71:     PPSLOCKbits.PPSLOCKED = 0;
+   887     07B7  3027               	movlw	39
+   888     07B8  009C               	movwf	28	;volatile
+   889     07B9                     l688:
+   890                           
+   891                           ;main.c: 72: 
+   892     07B9  019D               	clrf	29	;volatile
+   893     07BA                     l690:
+   894                           
+   895                           ;main.c: 75: 
+   896     07BA  101E               	bcf	30,0	;volatile
+   897     07BB                     l692:
+   898                           
+   899                           ;main.c: 78: 
+   900     07BB  081F               	movf	31,w	;volatile
+   901     07BC  39FC               	andlw	-4
+   902     07BD  3801               	iorlw	1
+   903     07BE  009F               	movwf	31	;volatile
+   904     07BF                     l694:
+   905                           
+   906                           ;main.c: 80:     PPSLOCK = 0xAA;
+   907     07BF  0198               	clrf	24	;volatile
+   908     07C0                     l696:
+   909                           
+   910                           ;main.c: 81:     PPSLOCKbits.PPSLOCKED = 1;
+   911     07C0  0199               	clrf	25	;volatile
+   912     07C1                     l698:
+   913                           
+   914                           ;main.c: 82: 
+   915     07C1  019A               	clrf	26	;volatile
+   916     07C2                     l700:
+   917                           
+   918                           ;main.c: 84: 
+   919     07C2  179E               	bsf	30,7	;volatile
+   920     07C3                     l57:
+   921     07C3  0008               	return
+   922     07C4                     __end_of_NCO_Init:
+   923                           
+   924                           	psect	text4
+   925     0793                     __ptext4:	
+   926 ;; *************** function _GPIO_Init *****************
+   927 ;; Defined at:
+   928 ;;		line 50 in file "main.c"
+   929 ;; Parameters:    Size  Location     Type
+   930 ;;		None
+   931 ;; Auto vars:     Size  Location     Type
+   932 ;;		None
+   933 ;; Return value:  Size  Location     Type
+   934 ;;                  1    wreg      void 
+   935 ;; Registers used:
+   936 ;;		None
+   937 ;; Tracked objects:
+   938 ;;		On entry : 0/0
+   939 ;;		On exit  : 0/0
+   940 ;;		Unchanged: 0/0
+   941 ;; Data sizes:     COMMON   BANK0   BANK1   BANK2
+   942 ;;      Params:         0       0       0       0
+   943 ;;      Locals:         0       0       0       0
+   944 ;;      Temps:          0       0       0       0
+   945 ;;      Totals:         0       0       0       0
+   946 ;;Total ram usage:        0 bytes
+   947 ;; Hardware stack levels used: 1
+   948 ;; This function calls:
+   949 ;;		Nothing
+   950 ;; This function is called by:
+   951 ;;		_main
+   952 ;; This function uses a non-reentrant model
+   953 ;;
+   954                           
+   955     0793                     _GPIO_Init:	
+   956                           ;psect for function _GPIO_Init
+   957                           
+   958     0793                     l682:	
+   959                           ;incstack = 0
+   960                           ; Regs used in _GPIO_Init: []
+   961                           
+   962                           
+   963                           ;main.c: 52: 
+   964     0793  0023               	movlb	3	; select bank3
+   965     0794  100C               	bcf	12,0	;volatile
+   966                           
+   967                           ;main.c: 53:     CCPR1H = 0;
+   968     0795  108C               	bcf	12,1	;volatile
+   969                           
+   970                           ;main.c: 54: 
+   971     0796  0022               	movlb	2	; select bank2
+   972     0797  140C               	bsf	12,0	;volatile
+   973                           
+   974                           ;main.c: 55:     CCPR1L = 4;
+   975     0798  108C               	bcf	12,1	;volatile
+   976                           
+   977                           ;main.c: 56:     CCP1CON = 0x8C;
+   978     0799  0021               	movlb	1	; select bank1
+   979     079A  100C               	bcf	12,0	;volatile
+   980                           
+   981                           ;main.c: 57: 
+   982     079B  108C               	bcf	12,1	;volatile
+   983     079C                     l54:
+   984     079C  0008               	return
+   985     079D                     __end_of_GPIO_Init:
+   986     007E                     btemp	set	126	;btemp
+   987     007E                     wtemp0	set	126
+   988                           
+   989                           	psect	config
+   990                           
+   991                           ;Config register CONFIG1 @ 0x8007
+   992                           ;	FEXTOSC External Oscillator mode Selection bits
+   993                           ;	FEXTOSC = OFF, Oscillator not enabled
+   994                           ;	Power-up default value for COSC bits
+   995                           ;	RSTOSC = HFINT32, HFINTOSC with 2x PLL (32MHz)
+   996                           ;	Clock Out Enable bit
+   997                           ;	CLKOUTEN = ON, CLKOUT function is enabled; FOSC/4 clock appears at OSC2
+   998                           ;	Clock Switch Enable bit
+   999                           ;	CSWEN = OFF, The NOSC and NDIV bits cannot be changed by user software
+  1000                           ;	Fail-Safe Clock Monitor Enable
+  1001                           ;	FCMEN = OFF, Fail-Safe Clock Monitor is disabled
+  1002     8007                     	org	32775
+  1003     8007  168C               	dw	5772
+  1004                           
+  1005                           ;Config register CONFIG2 @ 0x8008
+  1006                           ;	Master Clear Enable bit
+  1007                           ;	MCLRE = ON, MCLR/VPP pin function is MCLR; Weak pull-up enabled
+  1008                           ;	Power-up Timer Enable bit
+  1009                           ;	PWRTE = OFF, PWRT disabled
+  1010                           ;	Watchdog Timer Enable bits
+  1011                           ;	WDTE = OFF, WDT disabled; SWDTEN is ignored
+  1012                           ;	Low-power BOR enable bit
+  1013                           ;	LPBOREN = OFF, ULPBOR disabled
+  1014                           ;	Brown-out Reset Enable bits
+  1015                           ;	BOREN = OFF, Brown-out Reset disabled
+  1016                           ;	Brown-out Reset Voltage selection bit
+  1017                           ;	BORV = LOW, Brown-out voltage (Vbor) set to 2.45V
+  1018                           ;	PPSLOCK bit One-Way Set Enable bit
+  1019                           ;	PPS1WAY = OFF, The PPSLOCK bit can be set and cleared repeatedly (subject to the unloc
+      +                          k sequence)
+  1020                           ;	Stack Overflow/Underflow Reset Enable bit
+  1021                           ;	STVREN = OFF, Stack Overflow or Underflow will not cause a Reset
+  1022                           ;	Debugger enable bit
+  1023                           ;	DEBUG = OFF, Background debugger disabled
+  1024     8008                     	org	32776
+  1025     8008  2733               	dw	10035
+  1026                           
+  1027                           ;Config register CONFIG3 @ 0x8009
+  1028                           ;	User NVM self-write protection bits
+  1029                           ;	WRT = OFF, Write protection off
+  1030                           ;	Low Voltage Programming Enable bit
+  1031                           ;	LVP = ON, Low voltage programming enabled. MCLR/VPP pin function is MCLR. MCLRE config
+      +                          uration bit is ignored.
+  1032     8009                     	org	32777
+  1033     8009  3FFF               	dw	16383
+  1034                           
+  1035                           ;Config register CONFIG4 @ 0x800A
+  1036                           ;	User NVM Program Memory Code Protection bit
+  1037                           ;	CP = OFF, User NVM code protection disabled
+  1038                           ;	Data NVM Memory Code Protection bit
+  1039                           ;	CPD = OFF, Data NVM code protection disabled
+  1040     800A                     	org	32778
+  1041     800A  3FFF               	dw	16383
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        0
+    BSS         0
+    Persistent  32
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14      1       1
+    BANK0            80      0       0
+    BANK1            80      0       0
+    BANK2            80      0       0
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMMON
+
+    None.
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 1     1      0       0
+                                              0 COMMON     1     1      0
+                          _GPIO_Init
+                           _NCO_Init
+                           _OSC_Init
+                           _PWM_Init
+ ---------------------------------------------------------------------------------
+ (1) _PWM_Init                                             0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _OSC_Init                                             0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _NCO_Init                                             0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _GPIO_Init                                            0     0      0       0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 1
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _GPIO_Init
+   _NCO_Init
+   _OSC_Init
+   _PWM_Init
+
+ Address spaces:
+Name               Size   Autos  Total    Cost      Usage
+BIGRAM              F0      0       0       0        0.0%
+EEDATA             100      0       0       0        0.0%
+NULL                 0      0       0       0        0.0%
+CODE                 0      0       0       0        0.0%
+BITCOMMON            E      0       0       1        0.0%
+BITSFR0              0      0       0       1        0.0%
+SFR0                 0      0       0       1        0.0%
+COMMON               E      1       1       2        7.1%
+BITSFR1              0      0       0       2        0.0%
+SFR1                 0      0       0       2        0.0%
+BITSFR2              0      0       0       3        0.0%
+SFR2                 0      0       0       3        0.0%
+STACK                0      0       0       3        0.0%
+BITSFR3              0      0       0       4        0.0%
+SFR3                 0      0       0       4        0.0%
+ABS                  0      0       0       4        0.0%
+BITBANK0            50      0       0       5        0.0%
+BITSFR4              0      0       0       5        0.0%
+SFR4                 0      0       0       5        0.0%
+BANK0               50      0       0       6        0.0%
+BITSFR5              0      0       0       6        0.0%
+SFR5                 0      0       0       6        0.0%
+BITBANK1            50      0       0       7        0.0%
+BITSFR6              0      0       0       7        0.0%
+SFR6                 0      0       0       7        0.0%
+BANK1               50      0       0       8        0.0%
+BITSFR7              0      0       0       8        0.0%
+SFR7                 0      0       0       8        0.0%
+BITBANK2            50      0       0       9        0.0%
+BITSFR8              0      0       0       9        0.0%
+SFR8                 0      0       0       9        0.0%
+BANK2               50      0       0      10        0.0%
+BITSFR9              0      0       0      10        0.0%
+SFR9                 0      0       0      10        0.0%
+BITSFR10             0      0       0      11        0.0%
+SFR10                0      0       0      11        0.0%
+DATA                 0      0       0      11        0.0%
+BITSFR11             0      0       0      12        0.0%
+SFR11                0      0       0      12        0.0%
+BITSFR12             0      0       0      13        0.0%
+SFR12                0      0       0      13        0.0%
+BITSFR13             0      0       0      14        0.0%
+SFR13                0      0       0      14        0.0%
+BITSFR14             0      0       0      15        0.0%
+SFR14                0      0       0      15        0.0%
+BITSFR15             0      0       0      16        0.0%
+SFR15                0      0       0      16        0.0%
+BITSFR16             0      0       0      17        0.0%
+SFR16                0      0       0      17        0.0%
+BITSFR17             0      0       0      18        0.0%
+SFR17                0      0       0      18        0.0%
+BITSFR18             0      0       0      19        0.0%
+SFR18                0      0       0      19        0.0%
+BITSFR19             0      0       0      20        0.0%
+SFR19                0      0       0      20        0.0%
+BITSFR20             0      0       0      21        0.0%
+SFR20                0      0       0      21        0.0%
+BITSFR21             0      0       0      22        0.0%
+SFR21                0      0       0      22        0.0%
+BITSFR22             0      0       0      23        0.0%
+SFR22                0      0       0      23        0.0%
+BITSFR23             0      0       0      24        0.0%
+SFR23                0      0       0      24        0.0%
+BITSFR24             0      0       0      25        0.0%
+SFR24                0      0       0      25        0.0%
+BITSFR25             0      0       0      26        0.0%
+SFR25                0      0       0      26        0.0%
+BITSFR26             0      0       0      27        0.0%
+SFR26                0      0       0      27        0.0%
+BITSFR27             0      0       0      28        0.0%
+SFR27                0      0       0      28        0.0%
+BITSFR28             0      0       0      29        0.0%
+SFR28                0      0       0      29        0.0%
+BITSFR29             0      0       0      30        0.0%
+SFR29                0      0       0      30        0.0%
+BITSFR30             0      0       0      31        0.0%
+SFR30                0      0       0      31        0.0%
+BITSFR31             0      0       0      32        0.0%
+SFR31                0      0       0      32        0.0%
+
+
+Microchip Technology PIC Macro Assembler V2.45 build 20230818022343 
+Symbol Table                                                                                   Thu Dec 31 18:17:33 2026
+
+                     l51 0792                       l60 07AD                       l54 079C  
+                     l57 07C3                       l65 07F4                       u17 07CD  
+                     u27 07EC                       u37 07F7                      l700 07C2  
+                    l710 07A8                      l702 079D                      l712 07AA  
+                    l704 07A1                      l720 07E2                      l706 07A4  
+                    l722 07E3                      l714 07C4                      l708 07A6  
+                    l724 07E6                      l716 07C7                      l726 07F1  
+                    l718 07D7                      l680 0791                      l728 07F3  
+                    l682 0793                      l690 07BA                      l692 07BB  
+                    l684 07AE                      l694 07BF                      l686 07B4  
+                    l678 078E                      l696 07C0                      l688 07B9  
+                    l698 07C1                      _PR2 001E                      wreg 0009  
+                   _main 07C4                     btemp 007E                     start 0001  
+                  ?_main 0070                    _T2CON 001F         __end_of_NCO_Init 07C4  
+       __end_of_OSC_Init 0793         __end_of_PWM_Init 07AE                    wtemp0 007E  
+        __initialization 07FE             __end_of_main 07FE                   ??_main 0070  
+      __end_of_GPIO_Init 079D                   _CCPR1H 0292                   _CCPR1L 0291  
+                 _RA2PPS 0E92                   _RA5PPS 0E95                   _OSCFRQ 091F  
+__end_of__initialization 07FE                ?_NCO_Init 0070           __pcstackCOMMON 0070  
+              ?_OSC_Init 0070                ?_PWM_Init 0070               ??_NCO_Init 0070  
+             __pmaintext 07C4               ??_OSC_Init 0070                  _CCP1CON 0293  
+             ??_PWM_Init 0070                  _PPSLOCK 0E0F                  __ptext1 079D  
+                __ptext2 078E                  __ptext3 07AE                  __ptext4 0793  
+              _GPIO_Init 0793     end_of_initialization 07FE                _OSCENbits 091D  
+              _TRISAbits 008C               ?_GPIO_Init 0070      start_initialization 07FE  
+              ___latbits 0000              ??_GPIO_Init 0070              _NCO1CLKbits 049F  
+            _NCO1CONbits 049E                 _NCO1ACCH 0499                 _NCO1ACCL 0498  
+               _NCO1ACCU 049A                 _NCO1INCH 049C                 _NCO1INCL 049B  
+               _NCO1INCU 049D                 _LATAbits 010C                 _NCO_Init 07AE  
+               _PMD1bits 0912                 _OSC_Init 078E                 _PWM_Init 079D  
+             _ANSELAbits 018C              _PPSLOCKbits 0E0F  
