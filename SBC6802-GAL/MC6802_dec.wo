@@ -1,12 +1,12 @@
 #WAVEFORM
 #H Name       ADDRESS DECODE;
 #H Partno     ATF16V8D;
-#H Date       12/07/23;
-#H Revision   02;
-#H Designer   Apps Eng;
-#H Company    Microchip;
-#H Assembly   U00;
-#H Location   San Jose;
+#H Date       2026/12/31;
+#H Revision   01;
+#H Designer   JJ1OXS;
+#H Company    JJ1OXS;
+#H Assembly   U5;
+#H Location   Japan;
 #H 
 #H 
 #H ORDER: E, VMA, RW_N, A15, A14, A13, A12, A11, A10, A9, A8, ROMCS_N, RAMCS, IOCS_N, IORD_N, IOWE_N, MEMRD_N, MEMWE_N ;

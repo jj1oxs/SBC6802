@@ -1,15 +1,15 @@
 
 CUPL(WM)        5.0a  Serial# MW-10400000
 Device          g16v8ma  Library DLIB-h-40-8
-Created         Sun Dec 27 10:03:15 2026
+Created         Thu Dec 31 20:13:28 2026
 Name            ADDRESS DECODE
 Partno          ATF16V8D
-Revision        02
-Date            12/07/23
-Designer        Apps Eng
-Company         Microchip
-Assembly        U00
-Location        San Jose
+Revision        01
+Date            2026/12/31
+Designer        JJ1OXS
+Company         JJ1OXS
+Assembly        U5
+Location        Japan
 *QP20 
 *QF2194 
 *QV24
@@ -60,4 +60,4 @@ Location        San Jose
 *V0022 010111111N0H0HHHLHHN
 *V0023 100111111N0H0HLHLHHN
 *V0024 110111111N0L0HLHLHHN
-*85D9
+*8234

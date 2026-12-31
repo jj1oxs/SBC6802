@@ -1,11 +1,11 @@
 Name       ADDRESS DECODE;
 Partno     ATF16V8D;
-Date       12/07/23;
-Revision   02;
-Designer   Apps Eng;
-Company    Microchip;
-Assembly   U00;
-Location   San Jose;
+Date       2026/12/31;
+Revision   01;
+Designer   JJ1OXS;
+Company    JJ1OXS;
+Assembly   U5;
+Location   Japan;
 
 /** Inputs **/
 

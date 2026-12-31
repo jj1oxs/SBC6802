@@ -3,16 +3,16 @@ LISTING FOR LOGIC DESCRIPTION FILE: MC6802_dec.pld                   Page 1
 CUPL(WM): Universal Compiler for Programmable Logic
 Version 5.0a Serial# MW-10400000
 Copyright (c) 1983, 1998 Logical Devices, Inc.
-Created Sun Dec 27 10:03:15 2026
+Created Thu Dec 31 20:13:28 2026
 
   1:Name       ADDRESS DECODE;
   2:Partno     ATF16V8D;
-  3:Date       12/07/23;
-  4:Revision   02;
-  5:Designer   Apps Eng;
-  6:Company    Microchip;
-  7:Assembly   U00;
-  8:Location   San Jose;
+  3:Date       2026/12/31;
+  4:Revision   01;
+  5:Designer   JJ1OXS;
+  6:Company    JJ1OXS;
+  7:Assembly   U5;
+  8:Location   Japan;
   9:
  10:/** Inputs **/
  11:
@@ -64,11 +64,11 @@ LISTING FOR LOGIC DESCRIPTION FILE: MC6802_dec.pld                   Page 2
 CUPL(WM): Universal Compiler for Programmable Logic
 Version 5.0a Serial# MW-10400000
 Copyright (c) 1983, 1998 Logical Devices, Inc.
-Created Sun Dec 27 10:03:15 2026
+Created Thu Dec 31 20:13:28 2026
 
  54:
 
 
 
 Jedec Fuse Checksum       (4172)
-Jedec Transmit Checksum   (e728)
+Jedec Transmit Checksum   (e383)
