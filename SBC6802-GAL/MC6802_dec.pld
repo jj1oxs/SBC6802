@@ -1,0 +1,52 @@
+Name       ADDRESS DECODE;
+Partno     ATF16V8D;
+Date       12/07/23;
+Revision   02;
+Designer   Apps Eng;
+Company    Microchip;
+Assembly   U00;
+Location   San Jose;
+
+/** Inputs **/
+
+PIN     1  = VMA;
+PIN     2  = E;
+PIN     3  = RW_N;
+PIN     4  = A15;
+PIN     5  = A14;
+PIN     6  = A13;
+PIN     7  = A12;
+PIN     8  = A11;
+PIN     9  = A10;
+PIN    11  = A9;
+PIN    13  = A8;
+
+/** Outputs **/
+
+PIN	 12  = IOWE_N;
+PIN	 14  = IORD_N;
+PIN    15  = IOCS_N;
+PIN    16  = ROMCS_N;
+PIN    17  = RAMCS;
+PIN    18  = MEMRD_N;
+PIN    19  = MEMWE_N;
+
+/** Logic Equations **/
+
+/* ROMCS_N = 0xFE00-0xFFFF */
+!ROMCS_N = 
+	( A15 &  A14 &  A13 &  A12 &  A11 &  A10 &  A9  & VMA ) ;
+
+/* IOCS_N <= 0xFCXX */
+!IOCS_N = 
+	( A15 &  A14 &  A13 &  A12 &  A11 &  A10 & !A9 & !A8 & VMA );
+
+/* RAMCS = 0x0000-0xFD00 */
+RAMCS =  ROMCS_N & IOCS_N & VMA;
+
+!MEMRD_N = (E &  RW_N & IOCS_N & VMA);
+!MEMWE_N = (E & !RW_N & IOCS_N & VMA);
+
+!IORD_N = (E & RW_N   & !IOCS_N);
+!IOWE_N = (E & !RW_N  & !IOCS_N);
+

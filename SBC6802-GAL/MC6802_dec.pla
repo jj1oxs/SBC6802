@@ -1,0 +1,42 @@
+# Berkeley PLA format generated using
+#
+# CUPL(WM)        5.0a Serial# MW-10400000
+# Device          g16v8ma  Library DLIB-h-40-8
+# Created         Sun Dec 27 10:03:15 2026
+# Name            ADDRESS DECODE
+# Partno          ATF16V8D
+# Revision        02
+# Date            12/07/23
+# Designer        Apps Eng
+# Company         Microchip
+# Assembly        U00
+# Location        San Jose
+#
+# Inputs  0 1 A8 A9 
+#         A10 A11 A12 A13 
+#         A14 A15 E IOCS_N 
+#         IORD_N IOWE_N MEMRD_N MEMWE_N 
+#         RAMCS ROMCS_N RW_N VMA 
+# Outputs !IOCS_N !IORD_N !IOWE_N !MEMRD_N 
+#         !MEMWE_N RAMCS !ROMCS_N A8.oe 
+#         IOCS_N.oe IORD_N.oe IOWE_N.oe MEMRD_N.oe 
+#         MEMWE_N.oe RAMCS.oe ROMCS_N.oe 
+.i 20
+.o 15
+.p 15
+--00111111---------1 1~~~~~~~~~~~~~~
+----------10------1- ~1~~~~~~~~~~~~~
+----------10------0- ~~1~~~~~~~~~~~~
+----------11------11 ~~~1~~~~~~~~~~~
+----------11------01 ~~~~1~~~~~~~~~~
+-----------1-----1-1 ~~~~~1~~~~~~~~~
+---1111111---------1 ~~~~~~1~~~~~~~~
+1------------------- ~~~~~~~1~~~~~~~
+-1------------------ ~~~~~~~~1~~~~~~
+-1------------------ ~~~~~~~~~1~~~~~
+-1------------------ ~~~~~~~~~~1~~~~
+-1------------------ ~~~~~~~~~~~1~~~
+-1------------------ ~~~~~~~~~~~~1~~
+-1------------------ ~~~~~~~~~~~~~1~
+-1------------------ ~~~~~~~~~~~~~~1
+.end

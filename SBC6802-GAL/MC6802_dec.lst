@@ -1,0 +1,74 @@
+LISTING FOR LOGIC DESCRIPTION FILE: MC6802_dec.pld                   Page 1
+
+CUPL(WM): Universal Compiler for Programmable Logic
+Version 5.0a Serial# MW-10400000
+Copyright (c) 1983, 1998 Logical Devices, Inc.
+Created Sun Dec 27 10:03:15 2026
+
+  1:Name       ADDRESS DECODE;
+  2:Partno     ATF16V8D;
+  3:Date       12/07/23;
+  4:Revision   02;
+  5:Designer   Apps Eng;
+  6:Company    Microchip;
+  7:Assembly   U00;
+  8:Location   San Jose;
+  9:
+ 10:/** Inputs **/
+ 11:
+ 12:PIN     1  = VMA;
+ 13:PIN     2  = E;
+ 14:PIN     3  = RW_N;
+ 15:PIN     4  = A15;
+ 16:PIN     5  = A14;
+ 17:PIN     6  = A13;
+ 18:PIN     7  = A12;
+ 19:PIN     8  = A11;
+ 20:PIN     9  = A10;
+ 21:PIN    11  = A9;
+ 22:PIN    13  = A8;
+ 23:
+ 24:/** Outputs **/
+ 25:
+ 26:PIN  12  = IOWE_N;
+ 27:PIN  14  = IORD_N;
+ 28:PIN    15  = IOCS_N;
+ 29:PIN    16  = ROMCS_N;
+ 30:PIN    17  = RAMCS;
+ 31:PIN    18  = MEMRD_N;
+ 32:PIN    19  = MEMWE_N;
+ 33:
+ 34:/** Logic Equations **/
+ 35:
+ 36:/* ROMCS_N = 0xFE00-0xFFFF */
+ 37:!ROMCS_N = 
+ 38:        ( A15 &  A14 &  A13 &  A12 &  A11 &  A10 &  A9  & VMA ) ;
+ 39:
+ 40:/* IOCS_N <= 0xFCXX */
+ 41:!IOCS_N = 
+ 42:        ( A15 &  A14 &  A13 &  A12 &  A11 &  A10 & !A9 & !A8 & VMA );
+ 43:
+ 44:/* RAMCS = 0x0000-0xFD00 */
+ 45:RAMCS =  ROMCS_N & IOCS_N & VMA;
+ 46:
+ 47:!MEMRD_N = (E &  RW_N & IOCS_N & VMA);
+ 48:!MEMWE_N = (E & !RW_N & IOCS_N & VMA);
+ 49:
+ 50:!IORD_N = (E & RW_N   & !IOCS_N);
+ 51:!IOWE_N = (E & !RW_N  & !IOCS_N);
+ 52:
+ 53:
+
+LISTING FOR LOGIC DESCRIPTION FILE: MC6802_dec.pld                   Page 2
+
+CUPL(WM): Universal Compiler for Programmable Logic
+Version 5.0a Serial# MW-10400000
+Copyright (c) 1983, 1998 Logical Devices, Inc.
+Created Sun Dec 27 10:03:15 2026
+
+ 54:
+
+
+
+Jedec Fuse Checksum       (4172)
+Jedec Transmit Checksum   (e728)
